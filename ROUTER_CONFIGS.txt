@@ -1,0 +1,2 @@
+Use the R1, R2 and R3 configurations in README.md. Copy the relevant block into each router CLI.
+Important: interface names must match your router model. This design assumes G0/0 for the LAN trunk and G0/1-G0/2 for inter-router links.

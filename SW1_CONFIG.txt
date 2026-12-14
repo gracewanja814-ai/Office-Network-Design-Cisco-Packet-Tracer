@@ -1,0 +1,30 @@
+enable
+configure terminal
+hostname SW1
+vlan 10
+ name ADMIN
+vlan 20
+ name ICT
+vlan 30
+ name FINANCE
+interface range fastEthernet 0/2-3
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+exit
+interface range fastEthernet 0/4-5
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+exit
+interface fastEthernet 0/6
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast
+exit
+interface gigabitEthernet 0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,30
+ no shutdown
+end
+write memory

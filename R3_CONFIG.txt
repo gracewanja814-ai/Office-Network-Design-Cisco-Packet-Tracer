@@ -1,0 +1,43 @@
+enable
+configure terminal
+hostname R3
+interface gigabitEthernet 0/0
+ no shutdown
+interface gigabitEthernet 0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.210.1 255.255.255.0
+interface gigabitEthernet 0/0.20
+ encapsulation dot1Q 20
+ ip address 192.168.220.1 255.255.255.0
+interface gigabitEthernet 0/0.30
+ encapsulation dot1Q 30
+ ip address 192.168.230.1 255.255.255.0
+interface gigabitEthernet 0/1
+ ip address 10.0.13.2 255.255.255.252
+ no shutdown
+interface gigabitEthernet 0/2
+ ip address 10.0.23.2 255.255.255.252
+ no shutdown
+ip dhcp excluded-address 192.168.210.1 192.168.210.20
+ip dhcp excluded-address 192.168.220.1 192.168.220.20
+ip dhcp excluded-address 192.168.230.1 192.168.230.20
+ip dhcp pool R3_ADMIN
+ network 192.168.210.0 255.255.255.0
+ default-router 192.168.210.1
+ dns-server 8.8.8.8
+ip dhcp pool R3_ICT
+ network 192.168.220.0 255.255.255.0
+ default-router 192.168.220.1
+ dns-server 8.8.8.8
+ip dhcp pool R3_FINANCE
+ network 192.168.230.0 255.255.255.0
+ default-router 192.168.230.1
+ dns-server 8.8.8.8
+router ospf 1
+ network 192.168.210.0 0.0.0.255 area 0
+ network 192.168.220.0 0.0.0.255 area 0
+ network 192.168.230.0 0.0.0.255 area 0
+ network 10.0.13.0 0.0.0.3 area 0
+ network 10.0.23.0 0.0.0.3 area 0
+end
+write memory
